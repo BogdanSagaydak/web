@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/s3_upload.php';
 
 if (!isAdmin()) { header('Location: login.php'); exit; }
 
@@ -45,14 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException('Дозволені лише зображення JPG, PNG або WEBP.');
             }
 
-            $fileName = bin2hex(random_bytes(8)) . '.' . $allowed[$mime];
-            $destination = $uploadDir . $fileName;
-
-            if (!move_uploaded_file($_FILES['image']['tmp_name'], $destination)) {
-                throw new RuntimeException('Не вдалося зберегти завантажений файл.');
-            }
-
-            $imagePath = 'uploads/' . $fileName;
+            $objectKey = 'goods/' . bin2hex(random_bytes(8)) . '.' . $allowed[$mime];
+            $imagePath = uploadToNeonStorage($_FILES['image']['tmp_name'], $objectKey, $mime);
         }
 
         if ($target === 'categories') {

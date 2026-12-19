@@ -1,13 +1,29 @@
 <?php
 declare(strict_types=1);
 
-$host = '127.0.0.1';
-$port = '5432';
-$dbname = 'postgres';
-$user = 'postgres';
-$password = 'root';
+$databaseUrl = getenv('DATABASE_URL_POOLED')
+    ?: (getenv('DATABASE_URL') ?: '');
 
-$dsn = "pgsql:host={$host};port={$port};dbname={$dbname}";
+if ($databaseUrl !== '') {
+    $parts = parse_url($databaseUrl);
+    $host = $parts['host'] ?? '127.0.0.1';
+    $port = (string)($parts['port'] ?? 5432);
+    $dbname = ltrim((string)($parts['path'] ?? '/neondb'), '/');
+    $user = isset($parts['user']) ? urldecode($parts['user']) : 'postgres';
+    $password = isset($parts['pass']) ? urldecode($parts['pass']) : '';
+
+    parse_str($parts['query'] ?? '', $queryParams);
+    $sslmode = $queryParams['sslmode'] ?? 'require';
+} else {
+    $host = getenv('DB_HOST') ?: '127.0.0.1';
+    $port = getenv('DB_PORT') ?: '5432';
+    $dbname = getenv('DB_NAME') ?: 'postgres';
+    $user = getenv('DB_USER') ?: 'postgres';
+    $password = getenv('DB_PASS') ?: 'root';
+    $sslmode = getenv('DB_SSLMODE') ?: 'prefer';
+}
+
+$dsn = "pgsql:host={$host};port={$port};dbname={$dbname};sslmode={$sslmode}";
 
 try {
     $pdo = new PDO($dsn, $user, $password, [
