@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адміністрування — Sofa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+    <h1 class="header-title">Sofa</h1>
+</header>
+
+<main class="page-main">
+    <div class="admin-nav">
+        <a href="#goods" class="active">Товари</a>
+        <a href="#categories">Категорії</a>
+    </div>
+
+    <section id="goods">
+        <div class="card">
+            <h2>Додати / редагувати товар</h2>
+            <form class="row">
+                <label>
+                    Категорія
+                    <select name="categoryID" required>
+                        <option value="">-- оберіть --</option>
+                        <option value="1">Дивани</option>
+                        <option value="2">Крісла</option>
+                    </select>
+                </label>
+                <label>
+                    Назва товару
+                    <input type="text" name="name" required placeholder="Назва">
+                </label>
+                <label>
+                    Ціна
+                    <input type="number" step="0.01" min="0" name="price" required placeholder="0.00">
+                </label>
+                <label>
+                    Знижка (%)
+                    <input type="number" step="0.01" min="0" max="100" name="discount" placeholder="0.00">
+                </label>
+                <label>
+                    Опис
+                    <input type="text" name="description" placeholder="Короткий опис">
+                </label>
+                <button type="submit" class="btn-primary">Зберегти</button>
+            </form>
+        </div>
+
+        
+
+    <section id="contacts" class="contacts-section">
+        <h3>Контакти</h3>
+        <p>Email: support@example.com | Телефон: +38 (000) 000-00-00</p>
+    </section>
+</main>
+</body>
+</html>

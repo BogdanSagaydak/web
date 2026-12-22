@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог — Sofa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+    <h1 class="header-title">Sofa</h1>
+    <nav class="nav-wrap">
+        <a href="index.html">Головна</a>
+        <div class="nav-dropdown">
+            <a href="index.html" class="nav-trigger">Категорії</a>
+            <div class="dropdown-menu">
+                <a href="index.html">Усі товари</a>
+                <a href="index.html?category=1">Дивани</a>
+                <a href="index.html?category=2">Крісла</a>
+            </div>
+        </div>
+        <a href="#contacts">Контакти</a>
+        <a href="login.html">Вхід/Реєстрація</a>
+        <a href="admin.html" class="admin-link">Кабінет адміністратора</a>
+    </nav>
+</header>
+
+<main class="page-main">
+    <h2 class="catalog-heading">Усі товари</h2>
+
+    <form class="filter-bar">
+        <label class="filter-field">
+            <span>Ціна від</span>
+            <input type="number" name="price_from" step="0.01" min="0" placeholder="0.00">
+        </label>
+
+        <label class="filter-field">
+            <span>до</span>
+            <input type="number" name="price_to" step="0.01" min="0" placeholder="100000">
+        </label>
+
+        <label class="filter-checkbox">
+            <input type="checkbox" name="promo" value="1">
+            <span>Акції</span>
+        </label>
+
+        <label class="filter-checkbox">
+            <input type="checkbox" name="new" value="1">
+            <span>Новинки</span>
+        </label>
+
+        <div class="filter-actions">
+            <button type="submit" class="btn-search">Пошук</button>
+            <a href="index.html" class="btn-reset">Скинути</a>
+        </div>
+    </form>
+
+    <section id="contacts" class="contacts-section">
+        <h3>Контакти</h3>
+        <p>Email: support@example.com | Телефон: +38 (000) 000-00-00</p>
+    </section>
+</main>
+</body>
+</html>

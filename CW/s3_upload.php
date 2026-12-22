@@ -22,6 +22,8 @@ function uploadToNeonStorage(string $localFilePath, string $objectKey, string $c
     $canonicalUri = '/' . rawurlencode($bucket) . '/' . str_replace('%2F', '/', rawurlencode($objectKey));
     $url = $endpoint . $canonicalUri;
 
+//--------------Формування цифрового підписи----------------------------------------
+
     $host = (string)(parse_url($endpoint, PHP_URL_HOST) ?: '');
     $amzDate = gmdate('Ymd\THis\Z');
     $dateStamp = gmdate('Ymd');
@@ -57,6 +59,8 @@ function uploadToNeonStorage(string $localFilePath, string $objectKey, string $c
 
     $authorization = "AWS4-HMAC-SHA256 Credential={$accessKey}/{$credentialScope}, "
         . "SignedHeaders={$signedHeaders}, Signature={$signature}";
+
+//-----------------------------------------------------------------------------------
 
     $ch = curl_init($url);
     curl_setopt_array($ch, [

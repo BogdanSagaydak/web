@@ -32,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mkdir($uploadDir, 0775, true);
         }
 
-        // Перевіряємо MIME-тип і розширення (не довіряємо лише імені файлу)
         $finfo = new finfo(FILEINFO_MIME_TYPE);
         $mime = $finfo->file($_FILES['image']['tmp_name']);
 
